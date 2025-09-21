@@ -1,0 +1,251 @@
+@model AgenciaViagensApp.Models.Transporte
+
+@{
+    ViewData["Title"] = "Excluir Transporte";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-danger"><i class="fas fa-trash"></i> Excluir Transporte</h2>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+            </div>
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Confirmação de Exclusão</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Atenção!</strong> Esta ação não pode ser desfeita. Tem certeza que deseja excluir este transporte?
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>
+                                @switch (Model.Tipo)
+                                {
+                                    case AgenciaViagensApp.Models.TipoTransporte.Aviao:
+                                        <i class="fas fa-plane text-primary"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Onibus:
+                                        <i class="fas fa-bus text-warning"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Carro:
+                                        <i class="fas fa-car text-info"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Trem:
+                                        <i class="fas fa-train text-success"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Navio:
+                                        <i class="fas fa-ship text-primary"></i>
+                                        break;
+                                    default:
+                                        <i class="fas fa-question text-muted"></i>
+                                        break;
+                                }
+                                @Html.DisplayFor(model => model.Nome)
+                            </h4>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-3">Tipo:</dt>
+                                <dd class="col-sm-9">
+                                    @switch (Model.Tipo)
+                                    {
+                                        case AgenciaViagensApp.Models.TipoTransporte.Aviao:
+                                            <span class="badge bg-primary">Avião</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.TipoTransporte.Onibus:
+                                            <span class="badge bg-warning">Ônibus</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.TipoTransporte.Carro:
+                                            <span class="badge bg-info">Carro/Van</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.TipoTransporte.Trem:
+                                            <span class="badge bg-success">Trem</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.TipoTransporte.Navio:
+                                            <span class="badge bg-primary">Navio</span>
+                                            break;
+                                        default:
+                                            <span class="badge bg-secondary">Outro</span>
+                                            break;
+                                    }
+                                </dd>
+                                
+                                <dt class="col-sm-3">Empresa:</dt>
+                                <dd class="col-sm-9">@Html.DisplayFor(model => model.Empresa)</dd>
+                                
+                                <dt class="col-sm-3">Modelo:</dt>
+                                <dd class="col-sm-9">@Html.DisplayFor(model => model.Modelo)</dd>
+                                
+                                <dt class="col-sm-3">Capacidade:</dt>
+                                <dd class="col-sm-9">
+                                    <span class="badge bg-info">@Model.Capacidade passageiros</span>
+                                </dd>
+                                
+                                <dt class="col-sm-3">Preço por Km:</dt>
+                                <dd class="col-sm-9">
+                                    <strong class="text-success">R$ @Model.PrecoPorKm.ToString("N2")</strong>
+                                </dd>
+                                
+                                <dt class="col-sm-3">Status:</dt>
+                                <dd class="col-sm-9">
+                                    @if (Model.Ativo)
+                                    {
+                                        <span class="badge bg-success">Ativo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">Inativo</span>
+                                    }
+                                </dd>
+                                
+                                <dt class="col-sm-3">Data Cadastro:</dt>
+                                <dd class="col-sm-9">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+                            </dl>
+
+                            @if (!string.IsNullOrEmpty(Model.Descricao))
+                            {
+                                <hr>
+                                <dt>Descrição:</dt>
+                                <dd class="mt-2">
+                                    <div class="alert alert-light">
+                                        <i class="fas fa-info-circle"></i>
+                                        @Html.DisplayFor(model => model.Descricao)
+                                    </div>
+                                </dd>
+                            }
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-suitcase"></i> Viagens Associadas</h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (Model.Viagens.Any())
+                                    {
+                                        <div class="alert alert-danger">
+                                            <i class="fas fa-exclamation-circle"></i>
+                                            <strong>@Model.Viagens.Count()</strong> viagem(ns) encontrada(s)
+                                        </div>
+                                        
+                                        <p class="text-danger">
+                                            <small>
+                                                <i class="fas fa-info-circle"></i>
+                                                Este transporte não pode ser excluído pois possui viagens cadastradas.
+                                            </small>
+                                        </p>
+                                        
+                                        <div class="list-group">
+                                            @foreach (var viagem in Model.Viagens.OrderByDescending(v => v.DataPartida).Take(3))
+                                            {
+                                                <div class="list-group-item">
+                                                    <h6 class="mb-1">@viagem.Origem → @viagem.Destino</h6>
+                                                    <p class="mb-1">
+                                                        <small>Cliente: @viagem.Cliente.Nome</small>
+                                                    </p>
+                                                    <small>@viagem.DataPartida.ToString("dd/MM/yyyy")</small>
+                                                </div>
+                                            }
+                                        </div>
+                                        
+                                        @if (Model.Viagens.Count() > 3)
+                                        {
+                                            <p class="text-muted mt-2">
+                                                <small>E mais @(Model.Viagens.Count() - 3) viagem(ns)...</small>
+                                            </p>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="text-success">
+                                            <i class="fas fa-check-circle"></i>
+                                            Nenhuma viagem encontrada
+                                        </div>
+                                        <p class="text-muted">
+                                            <small>Este transporte pode ser excluído com segurança.</small>
+                                        </p>
+                                    }
+                                </div>
+                            </div>
+
+                            @if (Model.Viagens.Any())
+                            {
+                                <div class="card mt-3">
+                                    <div class="card-header">
+                                        <h6><i class="fas fa-lightbulb"></i> Sugestão</h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted">
+                                            <small>
+                                                Considere desativar este transporte em vez de excluí-lo. 
+                                                Assim você mantém o histórico de viagens.
+                                            </small>
+                                        </p>
+                                        
+                                        <form asp-action="ToggleStatus" asp-route-id="@Model.Id" method="post" class="d-inline">
+                                            @if (Model.Ativo)
+                                            {
+                                                <button type="submit" class="btn btn-outline-secondary btn-sm w-100"
+                                                        onclick="return confirm('Desativar este transporte?')">
+                                                    <i class="fas fa-pause"></i> Desativar Transporte
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-outline-success btn-sm w-100"
+                                                        onclick="return confirm('Ativar este transporte?')">
+                                                    <i class="fas fa-play"></i> Ativar Transporte
+                                                </button>
+                                            }
+                                        </form>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        
+                        @if (!Model.Viagens.Any())
+                        {
+                            <form asp-action="Delete" method="post" class="d-inline">
+                                <input type="hidden" asp-for="Id" />
+                                <button type="submit" class="btn btn-danger" 
+                                        onclick="return confirm('Tem certeza que deseja excluir este transporte? Esta ação não pode ser desfeita.')">
+                                    <i class="fas fa-trash"></i> Confirmar Exclusão
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn btn-danger" disabled>
+                                <i class="fas fa-ban"></i> Não é possível excluir
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

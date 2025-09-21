@@ -1,0 +1,138 @@
+@model IEnumerable<AgenciaViagensApp.Models.Viagem>
+
+@{
+    ViewData["Title"] = "Viagens";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-suitcase"></i> Gerenciar Viagens</h2>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Nova Viagem
+                </a>
+            </div>
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="fas fa-exclamation-circle"></i> @TempData["ErrorMessage"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="card">
+                <div class="card-body">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Destino</th>
+                                        <th>Origem</th>
+                                        <th>Data Partida</th>
+                                        <th>Data Retorno</th>
+                                        <th>Transporte</th>
+                                        <th>Passageiros</th>
+                                        <th>Preço Total</th>
+                                        <th>Status</th>
+                                        <th class="text-center">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <strong>@Html.DisplayFor(modelItem => item.Cliente.Nome)</strong>
+                                            </td>
+                                            <td>
+                                                <i class="fas fa-map-marker-alt text-danger"></i>
+                                                @Html.DisplayFor(modelItem => item.Destino)
+                                            </td>
+                                            <td>
+                                                <i class="fas fa-map-marker-alt text-success"></i>
+                                                @Html.DisplayFor(modelItem => item.Origem)
+                                            </td>
+                                            <td>@item.DataPartida.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>@item.DataRetorno.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                <i class="fas fa-bus"></i>
+                                                @Html.DisplayFor(modelItem => item.Transporte.Nome)
+                                            </td>
+                                            <td class="text-center">
+                                                <span class="badge bg-info">@item.NumeroPassageiros</span>
+                                            </td>
+                                            <td class="text-end">
+                                                <strong>R$ @item.PrecoTotal.ToString("N2")</strong>
+                                            </td>
+                                            <td>
+                                                @switch (item.Status)
+                                                {
+                                                    case AgenciaViagensApp.Models.StatusViagem.Agendada:
+                                                        <span class="badge bg-warning">Agendada</span>
+                                                        break;
+                                                    case AgenciaViagensApp.Models.StatusViagem.Confirmada:
+                                                        <span class="badge bg-primary">Confirmada</span>
+                                                        break;
+                                                    case AgenciaViagensApp.Models.StatusViagem.EmAndamento:
+                                                        <span class="badge bg-info">Em Andamento</span>
+                                                        break;
+                                                    case AgenciaViagensApp.Models.StatusViagem.Concluida:
+                                                        <span class="badge bg-success">Concluída</span>
+                                                        break;
+                                                    case AgenciaViagensApp.Models.StatusViagem.Cancelada:
+                                                        <span class="badge bg-danger">Cancelada</span>
+                                                        break;
+                                                }
+                                            </td>
+                                            <td class="text-center">
+                                                <div class="btn-group" role="group">
+                                                    <a asp-action="Details" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-info btn-sm" title="Detalhes">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-warning btn-sm" title="Editar">
+                                                        <i class="fas fa-edit"></i>
+                                                    </a>
+                                                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                                                       class="btn btn-outline-danger btn-sm" title="Excluir">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <i class="fas fa-suitcase fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">Nenhuma viagem cadastrada</h4>
+                            <p class="text-muted">Clique no botão "Nova Viagem" para começar.</p>
+                            <a asp-action="Create" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Cadastrar Primeira Viagem
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

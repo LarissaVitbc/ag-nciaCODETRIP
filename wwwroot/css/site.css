@@ -1,0 +1,416 @@
+/* Configurações básicas */
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f3 100%);
+  min-height: 100vh;
+}
+
+/* Navbar personalizada */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  margin: 0 5px;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Cards com efeitos */
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+  border-radius: 15px 15px 0 0 !important;
+  border-bottom: none;
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  color: white;
+  font-weight: 600;
+}
+
+/* Botões personalizados */
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 10px 20px;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #14C6B8;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #002a7a 0%, #17d4c5 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(20, 198, 184, 0.4);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #14C6B8 0%, #38ef7d 100%);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, #11a89c 0%, #32d96a 100%);
+  transform: translateY(-2px);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border: none;
+  color: white;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(135deg, #ee82f0 0%, #f34960 100%);
+  transform: translateY(-2px);
+  color: white;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #fc466b 0%, #001957 100%);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #fb3a5f 0%, #002a7a 100%);
+  transform: translateY(-2px);
+}
+
+/* Formulários */
+.form-control, .form-select {
+  border-radius: 10px;
+  border: 2px solid #e9ecef;
+  transition: all 0.3s ease;
+  padding: 12px 15px;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #14C6B8;
+  box-shadow: 0 0 0 0.2rem rgba(20, 198, 184, 0.25);
+  transform: translateY(-2px);
+}
+
+.form-label {
+  font-weight: 600;
+  color: #001957;
+  margin-bottom: 8px;
+}
+
+/* Tabelas */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+}
+
+.table thead th {
+  border: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  color: white;
+}
+
+.table tbody tr {
+  transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(20, 198, 184, 0.05);
+  transform: scale(1.01);
+}
+
+/* Badges */
+.badge {
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+
+.badge.bg-success {
+  background: linear-gradient(135deg, #14C6B8 0%, #38ef7d 100%) !important;
+}
+
+.badge.bg-primary {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%) !important;
+}
+
+/* Alertas */
+.alert {
+  border-radius: 10px;
+  border: none;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #d4f7f4 0%, #c3f0ec 100%);
+  color: #0d5d56;
+  border-left: 4px solid #14C6B8;
+}
+
+.alert-danger {
+  background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+  color: #721c24;
+}
+
+.alert-warning {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  color: #856404;
+}
+
+.alert-info {
+  background: linear-gradient(135deg, #e6f3ff 0%, #cce7ff 100%);
+  color: #001957;
+  border-left: 4px solid #001957;
+}
+
+/* Animações */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #001957 0%, #003d7a 100%);
+  margin-top: auto;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 10px;
+  }
+  
+  .card {
+    margin-bottom: 20px;
+  }
+  
+  .btn-group {
+    flex-direction: column;
+  }
+  
+  .btn-group .btn {
+    margin-bottom: 5px;
+  }
+}
+
+/* Efeitos especiais */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ícones */
+.fas, .far {
+  margin-right: 8px;
+}
+
+/* Página inicial */
+.hero-section {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+  border-radius: 0 0 50px 50px;
+  margin-bottom: 50px;
+}
+
+.hero-section h1 {
+  font-size: 3.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+}
+
+.feature-card {
+  text-align: center;
+  padding: 30px;
+  height: 100%;
+}
+
+.feature-card i {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stats-section {
+  background: linear-gradient(135deg, #14C6B8 0%, #001957 100%);
+  color: white;
+  padding: 60px 0;
+  border-radius: 50px;
+  margin: 50px 0;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20px;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: bold;
+  display: block;
+}
+
+.stat-label {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Cores específicas para elementos */
+.text-primary {
+  color: #001957 !important;
+}
+
+.bg-primary {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%) !important;
+}
+
+.border-primary {
+  border-color: #14C6B8 !important;
+}
+
+/* Navbar com novas cores */
+.navbar-dark {
+  background: linear-gradient(135deg, #001957 0%, #14C6B8 100%) !important;
+}
+
+/* Botões de ação com cores específicas */
+.btn-outline-primary {
+  color: #001957;
+  border-color: #001957;
+}
+
+.btn-outline-primary:hover {
+  background-color: #001957;
+  border-color: #001957;
+}
+
+.btn-outline-success {
+  color: #14C6B8;
+  border-color: #14C6B8;
+}
+
+.btn-outline-success:hover {
+  background-color: #14C6B8;
+  border-color: #14C6B8;
+}
+
+/* Status badges específicos */
+.status-ativo {
+  background: linear-gradient(135deg, #14C6B8 0%, #38ef7d 100%);
+  color: white;
+}
+
+.status-inativo {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: white;
+}
+
+/* Hover effects para links */
+a {
+  color: #001957;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #14C6B8;
+  text-decoration: underline;
+}
+
+/* Dropdown menu */
+.dropdown-menu {
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 25, 87, 0.1);
+}
+
+.dropdown-item:hover {
+  background-color: rgba(20, 198, 184, 0.1);
+  color: #001957;
+}
+

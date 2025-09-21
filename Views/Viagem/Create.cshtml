@@ -1,0 +1,165 @@
+@model AgenciaViagensApp.Models.Viagem
+
+@{
+    ViewData["Title"] = "Nova Viagem";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-plus-circle"></i> Cadastrar Nova Viagem</h2>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="ClienteId" class="form-label">Cliente</label>
+                                    <select asp-for="ClienteId" class="form-select" asp-items="ViewBag.ClienteId">
+                                        <option value="">Selecione o cliente</option>
+                                    </select>
+                                    <span asp-validation-for="ClienteId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TransporteId" class="form-label">Transporte</label>
+                                    <select asp-for="TransporteId" class="form-select" asp-items="ViewBag.TransporteId" id="transporteSelect">
+                                        <option value="">Selecione o transporte</option>
+                                    </select>
+                                    <span asp-validation-for="TransporteId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Origem" class="form-label">Origem</label>
+                                    <input asp-for="Origem" class="form-control" placeholder="Cidade de origem" id="origemInput" />
+                                    <span asp-validation-for="Origem" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Destino" class="form-label">Destino</label>
+                                    <input asp-for="Destino" class="form-control" placeholder="Cidade de destino" id="destinoInput" />
+                                    <span asp-validation-for="Destino" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DataPartida" class="form-label">Data e Hora de Partida</label>
+                                    <input asp-for="DataPartida" class="form-control" type="datetime-local" />
+                                    <span asp-validation-for="DataPartida" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="DataRetorno" class="form-label">Data e Hora de Retorno</label>
+                                    <input asp-for="DataRetorno" class="form-control" type="datetime-local" />
+                                    <span asp-validation-for="DataRetorno" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="NumeroPassageiros" class="form-label">Número de Passageiros</label>
+                                    <input asp-for="NumeroPassageiros" class="form-control" type="number" min="1" max="50" value="1" />
+                                    <span asp-validation-for="NumeroPassageiros" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="PrecoTotal" class="form-label">Preço Total (R$)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">R$</span>
+                                        <input asp-for="PrecoTotal" class="form-control" type="number" step="0.01" min="0" id="precoInput" />
+                                        <button type="button" class="btn btn-outline-secondary" id="calcularPrecoBtn">
+                                            <i class="fas fa-calculator"></i> Calcular
+                                        </button>
+                                    </div>
+                                    <span asp-validation-for="PrecoTotal" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label asp-for="Status" class="form-label">Status</label>
+                                    <select asp-for="Status" class="form-select">
+                                        <option value="0">Agendada</option>
+                                        <option value="1">Confirmada</option>
+                                        <option value="2">Em Andamento</option>
+                                        <option value="3">Concluída</option>
+                                        <option value="4">Cancelada</option>
+                                    </select>
+                                    <span asp-validation-for="Status" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Observacoes" class="form-label">Observações</label>
+                            <textarea asp-for="Observacoes" class="form-control" rows="3" placeholder="Observações adicionais sobre a viagem"></textarea>
+                            <span asp-validation-for="Observacoes" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Salvar Viagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            $('#calcularPrecoBtn').click(function() {
+                var transporteId = $('#transporteSelect').val();
+                var origem = $('#origemInput').val();
+                var destino = $('#destinoInput').val();
+                
+                if (!transporteId || !origem || !destino) {
+                    alert('Por favor, selecione o transporte e preencha origem e destino.');
+                    return;
+                }
+                
+                $.get('@Url.Action("CalcularPreco")', {
+                    transporteId: transporteId,
+                    origem: origem,
+                    destino: destino
+                }, function(data) {
+                    if (data.success) {
+                        $('#precoInput').val(data.preco);
+                        alert('Preço calculado: R$ ' + data.preco + '\nDistância estimada: ' + data.distancia + ' km\nPreço por km: R$ ' + data.precoPorKm);
+                    } else {
+                        alert('Erro ao calcular preço: ' + data.message);
+                    }
+                });
+            });
+        });
+    </script>
+}
+

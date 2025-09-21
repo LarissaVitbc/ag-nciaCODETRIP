@@ -1,0 +1,182 @@
+@model AgenciaViagensApp.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalhes do Cliente";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-user"></i> Detalhes do Cliente</h2>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-user-circle"></i> Informações Pessoais</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Nome:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Nome)</dd>
+                                        
+                                        <dt class="col-sm-4">Email:</dt>
+                                        <dd class="col-sm-8">
+                                            <a href="mailto:@Model.Email">@Html.DisplayFor(model => model.Email)</a>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Telefone:</dt>
+                                        <dd class="col-sm-8">
+                                            <a href="tel:@Model.Telefone">@Html.DisplayFor(model => model.Telefone)</a>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">CPF:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.CPF)</dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-5">Data Nascimento:</dt>
+                                        <dd class="col-sm-7">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+                                        
+                                        <dt class="col-sm-5">Idade:</dt>
+                                        <dd class="col-sm-7">
+                                            @{
+                                                var idade = DateTime.Now.Year - Model.DataNascimento.Year;
+                                                if (DateTime.Now.DayOfYear < Model.DataNascimento.DayOfYear)
+                                                    idade--;
+                                            }
+                                            @idade anos
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Data Cadastro:</dt>
+                                        <dd class="col-sm-7">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Endereco) || !string.IsNullOrEmpty(Model.Cidade))
+                    {
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5><i class="fas fa-map-marker-alt"></i> Endereço</h5>
+                            </div>
+                            <div class="card-body">
+                                <dl class="row">
+                                    @if (!string.IsNullOrEmpty(Model.Endereco))
+                                    {
+                                        <dt class="col-sm-3">Endereço:</dt>
+                                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Endereco)</dd>
+                                    }
+                                    
+                                    @if (!string.IsNullOrEmpty(Model.Cidade))
+                                    {
+                                        <dt class="col-sm-3">Cidade:</dt>
+                                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Cidade)</dd>
+                                    }
+                                    
+                                    @if (!string.IsNullOrEmpty(Model.Estado))
+                                    {
+                                        <dt class="col-sm-3">Estado:</dt>
+                                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Estado)</dd>
+                                    }
+                                    
+                                    @if (!string.IsNullOrEmpty(Model.CEP))
+                                    {
+                                        <dt class="col-sm-3">CEP:</dt>
+                                        <dd class="col-sm-9">@Html.DisplayFor(model => model.CEP)</dd>
+                                    }
+                                </dl>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-suitcase"></i> Viagens</h5>
+                        </div>
+                        <div class="card-body">
+                            @if (Model.Viagens.Any())
+                            {
+                                <p class="text-success">
+                                    <i class="fas fa-check-circle"></i>
+                                    <strong>@Model.Viagens.Count()</strong> viagem(ns) cadastrada(s)
+                                </p>
+                                
+                                <div class="list-group">
+                                    @foreach (var viagem in Model.Viagens.OrderByDescending(v => v.DataPartida).Take(5))
+                                    {
+                                        <div class="list-group-item">
+                                            <div class="d-flex w-100 justify-content-between">
+                                                <h6 class="mb-1">@viagem.Destino</h6>
+                                                <small class="text-muted">@viagem.DataPartida.ToString("dd/MM/yyyy")</small>
+                                            </div>
+                                            <p class="mb-1">
+                                                <small>
+                                                    <i class="fas fa-route"></i> @viagem.Origem → @viagem.Destino
+                                                </small>
+                                            </p>
+                                            <small class="text-muted">
+                                                <i class="fas fa-bus"></i> @viagem.Transporte.Nome
+                                            </small>
+                                        </div>
+                                    }
+                                </div>
+                                
+                                @if (Model.Viagens.Count() > 5)
+                                {
+                                    <p class="text-muted mt-2">
+                                        <small>E mais @(Model.Viagens.Count() - 5) viagem(ns)...</small>
+                                    </p>
+                                }
+                            }
+                            else
+                            {
+                                <div class="text-center">
+                                    <i class="fas fa-suitcase fa-2x text-muted mb-2"></i>
+                                    <p class="text-muted">Nenhuma viagem cadastrada</p>
+                                    <a href="#" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-plus"></i> Nova Viagem
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cog"></i> Ações</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Editar Cliente
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Excluir Cliente
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

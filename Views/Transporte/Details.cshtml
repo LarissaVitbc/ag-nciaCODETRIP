@@ -1,0 +1,315 @@
+@model AgenciaViagensApp.Models.Transporte
+
+@{
+    ViewData["Title"] = "Detalhes do Transporte";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-bus"></i> Detalhes do Transporte</h2>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>
+                                @switch (Model.Tipo)
+                                {
+                                    case AgenciaViagensApp.Models.TipoTransporte.Aviao:
+                                        <i class="fas fa-plane text-primary"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Onibus:
+                                        <i class="fas fa-bus text-warning"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Carro:
+                                        <i class="fas fa-car text-info"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Trem:
+                                        <i class="fas fa-train text-success"></i>
+                                        break;
+                                    case AgenciaViagensApp.Models.TipoTransporte.Navio:
+                                        <i class="fas fa-ship text-primary"></i>
+                                        break;
+                                    default:
+                                        <i class="fas fa-question text-muted"></i>
+                                        break;
+                                }
+                                Informações do Transporte
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Nome:</dt>
+                                        <dd class="col-sm-8">
+                                            <strong>@Html.DisplayFor(model => model.Nome)</strong>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Tipo:</dt>
+                                        <dd class="col-sm-8">
+                                            @switch (Model.Tipo)
+                                            {
+                                                case AgenciaViagensApp.Models.TipoTransporte.Aviao:
+                                                    <span class="badge bg-primary">Avião</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Onibus:
+                                                    <span class="badge bg-warning">Ônibus</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Carro:
+                                                    <span class="badge bg-info">Carro/Van</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Trem:
+                                                    <span class="badge bg-success">Trem</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Navio:
+                                                    <span class="badge bg-primary">Navio</span>
+                                                    break;
+                                                default:
+                                                    <span class="badge bg-secondary">Outro</span>
+                                                    break;
+                                            }
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Empresa:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Empresa)</dd>
+                                        
+                                        <dt class="col-sm-4">Modelo:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Modelo)</dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-5">Capacidade:</dt>
+                                        <dd class="col-sm-7">
+                                            <span class="badge bg-info fs-6">@Model.Capacidade passageiros</span>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Preço por Km:</dt>
+                                        <dd class="col-sm-7">
+                                            <strong class="text-success fs-5">R$ @Model.PrecoPorKm.ToString("N2")</strong>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Status:</dt>
+                                        <dd class="col-sm-7">
+                                            @if (Model.Ativo)
+                                            {
+                                                <span class="badge bg-success fs-6">Ativo</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-secondary fs-6">Inativo</span>
+                                            }
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Data Cadastro:</dt>
+                                        <dd class="col-sm-7">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model.Descricao))
+                            {
+                                <hr>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <dt>Descrição:</dt>
+                                        <dd class="mt-2">
+                                            <div class="alert alert-light">
+                                                <i class="fas fa-info-circle"></i>
+                                                @Html.DisplayFor(model => model.Descricao)
+                                            </div>
+                                        </dd>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    @if (Model.Viagens.Any())
+                    {
+                        <div class="card mt-3">
+                            <div class="card-header">
+                                <h5><i class="fas fa-suitcase"></i> Viagens Realizadas</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Cliente</th>
+                                                <th>Origem → Destino</th>
+                                                <th>Data Partida</th>
+                                                <th>Status</th>
+                                                <th>Valor</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var viagem in Model.Viagens.OrderByDescending(v => v.DataPartida).Take(10))
+                                            {
+                                                <tr>
+                                                    <td>@viagem.Cliente.Nome</td>
+                                                    <td>
+                                                        <i class="fas fa-route"></i>
+                                                        @viagem.Origem → @viagem.Destino
+                                                    </td>
+                                                    <td>@viagem.DataPartida.ToString("dd/MM/yyyy")</td>
+                                                    <td>
+                                                        @switch (viagem.Status)
+                                                        {
+                                                            case AgenciaViagensApp.Models.StatusViagem.Agendada:
+                                                                <span class="badge bg-warning">Agendada</span>
+                                                                break;
+                                                            case AgenciaViagensApp.Models.StatusViagem.Confirmada:
+                                                                <span class="badge bg-primary">Confirmada</span>
+                                                                break;
+                                                            case AgenciaViagensApp.Models.StatusViagem.EmAndamento:
+                                                                <span class="badge bg-info">Em Andamento</span>
+                                                                break;
+                                                            case AgenciaViagensApp.Models.StatusViagem.Concluida:
+                                                                <span class="badge bg-success">Concluída</span>
+                                                                break;
+                                                            case AgenciaViagensApp.Models.StatusViagem.Cancelada:
+                                                                <span class="badge bg-danger">Cancelada</span>
+                                                                break;
+                                                        }
+                                                    </td>
+                                                    <td>R$ @viagem.PrecoTotal.ToString("N2")</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                @if (Model.Viagens.Count() > 10)
+                                {
+                                    <p class="text-muted mt-2">
+                                        <small>E mais @(Model.Viagens.Count() - 10) viagem(ns)...</small>
+                                    </p>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-chart-bar"></i> Estatísticas</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-7">Total de Viagens:</dt>
+                                <dd class="col-sm-5">
+                                    <span class="badge bg-primary">@Model.Viagens.Count()</span>
+                                </dd>
+                                
+                                @if (Model.Viagens.Any())
+                                {
+                                    <dt class="col-sm-7">Receita Total:</dt>
+                                    <dd class="col-sm-5">
+                                        <strong class="text-success">R$ @Model.Viagens.Sum(v => v.PrecoTotal).ToString("N2")</strong>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-7">Passageiros Total:</dt>
+                                    <dd class="col-sm-5">
+                                        <span class="badge bg-info">@Model.Viagens.Sum(v => v.NumeroPassageiros)</span>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-7">Última Viagem:</dt>
+                                    <dd class="col-sm-5">
+                                        @Model.Viagens.OrderByDescending(v => v.DataPartida).First().DataPartida.ToString("dd/MM/yyyy")
+                                    </dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-calculator"></i> Simulador de Preço</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label">Distância (km)</label>
+                                <input type="number" class="form-control" id="distanciaInput" placeholder="Ex: 100" min="1" />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Preço Estimado</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">R$</span>
+                                    <input type="text" class="form-control" id="precoEstimado" readonly />
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="calcularPreco()">
+                                <i class="fas fa-calculator"></i> Calcular
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cog"></i> Ações</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Editar Transporte
+                                </a>
+                                
+                                <form asp-action="ToggleStatus" asp-route-id="@Model.Id" method="post" class="d-inline">
+                                    @if (Model.Ativo)
+                                    {
+                                        <button type="submit" class="btn btn-outline-secondary w-100"
+                                                onclick="return confirm('Desativar este transporte?')">
+                                            <i class="fas fa-pause"></i> Desativar
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="submit" class="btn btn-outline-success w-100"
+                                                onclick="return confirm('Ativar este transporte?')">
+                                            <i class="fas fa-play"></i> Ativar
+                                        </button>
+                                    }
+                                </form>
+                                
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Excluir Transporte
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function calcularPreco() {
+            var distancia = parseFloat(document.getElementById('distanciaInput').value);
+            var precoPorKm = @Model.PrecoPorKm;
+            
+            if (distancia && distancia > 0) {
+                var precoTotal = distancia * precoPorKm;
+                document.getElementById('precoEstimado').value = precoTotal.toFixed(2);
+            } else {
+                alert('Por favor, insira uma distância válida.');
+            }
+        }
+    </script>
+}
+

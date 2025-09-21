@@ -1,0 +1,243 @@
+@model AgenciaViagensApp.Models.Viagem
+
+@{
+    ViewData["Title"] = "Detalhes da Viagem";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="fas fa-suitcase"></i> Detalhes da Viagem</h2>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Editar
+                    </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </a>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-route"></i> Informações da Viagem</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Origem:</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-map-marker-alt text-success"></i>
+                                            @Html.DisplayFor(model => model.Origem)
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Destino:</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-map-marker-alt text-danger"></i>
+                                            @Html.DisplayFor(model => model.Destino)
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Data Partida:</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            @Model.DataPartida.ToString("dd/MM/yyyy HH:mm")
+                                        </dd>
+                                        
+                                        <dt class="col-sm-4">Data Retorno:</dt>
+                                        <dd class="col-sm-8">
+                                            <i class="fas fa-calendar-alt"></i>
+                                            @Model.DataRetorno.ToString("dd/MM/yyyy HH:mm")
+                                        </dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-5">Passageiros:</dt>
+                                        <dd class="col-sm-7">
+                                            <span class="badge bg-info fs-6">@Model.NumeroPassageiros</span>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Preço Total:</dt>
+                                        <dd class="col-sm-7">
+                                            <strong class="text-success fs-5">R$ @Model.PrecoTotal.ToString("N2")</strong>
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Status:</dt>
+                                        <dd class="col-sm-7">
+                                            @switch (Model.Status)
+                                            {
+                                                case AgenciaViagensApp.Models.StatusViagem.Agendada:
+                                                    <span class="badge bg-warning fs-6">Agendada</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.StatusViagem.Confirmada:
+                                                    <span class="badge bg-primary fs-6">Confirmada</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.StatusViagem.EmAndamento:
+                                                    <span class="badge bg-info fs-6">Em Andamento</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.StatusViagem.Concluida:
+                                                    <span class="badge bg-success fs-6">Concluída</span>
+                                                    break;
+                                                case AgenciaViagensApp.Models.StatusViagem.Cancelada:
+                                                    <span class="badge bg-danger fs-6">Cancelada</span>
+                                                    break;
+                                            }
+                                        </dd>
+                                        
+                                        <dt class="col-sm-5">Duração:</dt>
+                                        <dd class="col-sm-7">
+                                            @{
+                                                var duracao = Model.DataRetorno - Model.DataPartida;
+                                            }
+                                            @duracao.Days dia(s) @duracao.Hours hora(s)
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model.Observacoes))
+                            {
+                                <hr>
+                                <div class="row">
+                                    <div class="col-12">
+                                        <dt>Observações:</dt>
+                                        <dd class="mt-2">
+                                            <div class="alert alert-light">
+                                                <i class="fas fa-sticky-note"></i>
+                                                @Html.DisplayFor(model => model.Observacoes)
+                                            </div>
+                                        </dd>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-bus"></i> Informações do Transporte</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Nome:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Transporte.Nome)</dd>
+                                        
+                                        <dt class="col-sm-4">Tipo:</dt>
+                                        <dd class="col-sm-8">
+                                            @switch (Model.Transporte.Tipo)
+                                            {
+                                                case AgenciaViagensApp.Models.TipoTransporte.Aviao:
+                                                    <i class="fas fa-plane"></i> <text>Avião</text>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Onibus:
+                                                    <i class="fas fa-bus"></i> <text>Ônibus</text>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Carro:
+                                                    <i class="fas fa-car"></i> <text>Carro/Van</text>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Trem:
+                                                    <i class="fas fa-train"></i> <text>Trem</text>
+                                                    break;
+                                                case AgenciaViagensApp.Models.TipoTransporte.Navio:
+                                                    <i class="fas fa-ship"></i> <text>Navio</text>
+                                                    break;
+                                                default:
+                                                    <i class="fas fa-question"></i> <text>Outro</text>
+                                                    break;
+                                            }
+                                        </dd>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6">
+                                    <dl class="row">
+                                        <dt class="col-sm-4">Empresa:</dt>
+                                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Transporte.Empresa)</dd>
+                                        
+                                        <dt class="col-sm-4">Capacidade:</dt>
+                                        <dd class="col-sm-8">@Model.Transporte.Capacidade passageiros</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                            
+                            @if (!string.IsNullOrEmpty(Model.Transporte.Descricao))
+                            {
+                                <hr>
+                                <dt>Descrição:</dt>
+                                <dd class="mt-2">@Html.DisplayFor(model => model.Transporte.Descricao)</dd>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fas fa-user"></i> Cliente</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6>@Html.DisplayFor(model => model.Cliente.Nome)</h6>
+                            <p class="mb-1">
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:@Model.Cliente.Email">@Model.Cliente.Email</a>
+                            </p>
+                            <p class="mb-1">
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:@Model.Cliente.Telefone">@Model.Cliente.Telefone</a>
+                            </p>
+                            <p class="mb-0">
+                                <i class="fas fa-id-card"></i>
+                                @Model.Cliente.CPF
+                            </p>
+                            
+                            <hr>
+                            <div class="d-grid">
+                                <a asp-controller="Cliente" asp-action="Details" asp-route-id="@Model.Cliente.Id" 
+                                   class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-user"></i> Ver Perfil do Cliente
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-info-circle"></i> Informações Adicionais</h5>
+                        </div>
+                        <div class="card-body">
+                            <dl class="row">
+                                <dt class="col-sm-6">Cadastrada em:</dt>
+                                <dd class="col-sm-6">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+                                
+                                <dt class="col-sm-6">Preço por km:</dt>
+                                <dd class="col-sm-6">R$ @Model.Transporte.PrecoPorKm.ToString("N2")</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h5><i class="fas fa-cog"></i> Ações</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+                                    <i class="fas fa-edit"></i> Editar Viagem
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger">
+                                    <i class="fas fa-trash"></i> Excluir Viagem
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,179 @@
+@model AgenciaViagensApp.Models.Viagem
+
+@{
+    ViewData["Title"] = "Excluir Viagem";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="text-danger"><i class="fas fa-trash"></i> Excluir Viagem</h2>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </a>
+            </div>
+
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Confirmação de Exclusão</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <strong>Atenção!</strong> Esta ação não pode ser desfeita. Tem certeza que deseja excluir esta viagem?
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h4>
+                                <i class="fas fa-route"></i>
+                                @Html.DisplayFor(model => model.Origem) → @Html.DisplayFor(model => model.Destino)
+                            </h4>
+                            
+                            <dl class="row">
+                                <dt class="col-sm-3">Cliente:</dt>
+                                <dd class="col-sm-9">
+                                    <i class="fas fa-user"></i>
+                                    @Html.DisplayFor(model => model.Cliente.Nome)
+                                </dd>
+                                
+                                <dt class="col-sm-3">Data Partida:</dt>
+                                <dd class="col-sm-9">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    @Model.DataPartida.ToString("dd/MM/yyyy HH:mm")
+                                </dd>
+                                
+                                <dt class="col-sm-3">Data Retorno:</dt>
+                                <dd class="col-sm-9">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    @Model.DataRetorno.ToString("dd/MM/yyyy HH:mm")
+                                </dd>
+                                
+                                <dt class="col-sm-3">Transporte:</dt>
+                                <dd class="col-sm-9">
+                                    <i class="fas fa-bus"></i>
+                                    @Html.DisplayFor(model => model.Transporte.Nome)
+                                </dd>
+                                
+                                <dt class="col-sm-3">Passageiros:</dt>
+                                <dd class="col-sm-9">
+                                    <span class="badge bg-info">@Model.NumeroPassageiros</span>
+                                </dd>
+                                
+                                <dt class="col-sm-3">Preço Total:</dt>
+                                <dd class="col-sm-9">
+                                    <strong class="text-success">R$ @Model.PrecoTotal.ToString("N2")</strong>
+                                </dd>
+                                
+                                <dt class="col-sm-3">Status:</dt>
+                                <dd class="col-sm-9">
+                                    @switch (Model.Status)
+                                    {
+                                        case AgenciaViagensApp.Models.StatusViagem.Agendada:
+                                            <span class="badge bg-warning">Agendada</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.StatusViagem.Confirmada:
+                                            <span class="badge bg-primary">Confirmada</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.StatusViagem.EmAndamento:
+                                            <span class="badge bg-info">Em Andamento</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.StatusViagem.Concluida:
+                                            <span class="badge bg-success">Concluída</span>
+                                            break;
+                                        case AgenciaViagensApp.Models.StatusViagem.Cancelada:
+                                            <span class="badge bg-danger">Cancelada</span>
+                                            break;
+                                    }
+                                </dd>
+                                
+                                <dt class="col-sm-3">Data Cadastro:</dt>
+                                <dd class="col-sm-9">@Model.DataCadastro.ToString("dd/MM/yyyy HH:mm")</dd>
+                            </dl>
+
+                            @if (!string.IsNullOrEmpty(Model.Observacoes))
+                            {
+                                <hr>
+                                <dt>Observações:</dt>
+                                <dd class="mt-2">
+                                    <div class="alert alert-light">
+                                        <i class="fas fa-sticky-note"></i>
+                                        @Html.DisplayFor(model => model.Observacoes)
+                                    </div>
+                                </dd>
+                            }
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-info-circle"></i> Informações Importantes</h6>
+                                </div>
+                                <div class="card-body">
+                                    @if (Model.Status == AgenciaViagensApp.Models.StatusViagem.Confirmada || 
+                                         Model.Status == AgenciaViagensApp.Models.StatusViagem.EmAndamento)
+                                    {
+                                        <div class="alert alert-warning">
+                                            <i class="fas fa-exclamation-triangle"></i>
+                                            <strong>Atenção!</strong> Esta viagem está confirmada ou em andamento.
+                                        </div>
+                                    }
+                                    
+                                    @if (Model.DataPartida <= DateTime.Now.AddDays(7))
+                                    {
+                                        <div class="alert alert-info">
+                                            <i class="fas fa-clock"></i>
+                                            <strong>Viagem próxima!</strong> A partida está agendada para os próximos 7 dias.
+                                        </div>
+                                    }
+                                    
+                                    <div class="text-muted">
+                                        <small>
+                                            <i class="fas fa-info-circle"></i>
+                                            A exclusão desta viagem removerá permanentemente todos os dados relacionados.
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card mt-3">
+                                <div class="card-header">
+                                    <h6><i class="fas fa-user"></i> Cliente</h6>
+                                </div>
+                                <div class="card-body">
+                                    <p class="mb-1"><strong>@Model.Cliente.Nome</strong></p>
+                                    <p class="mb-1">
+                                        <i class="fas fa-envelope"></i>
+                                        @Model.Cliente.Email
+                                    </p>
+                                    <p class="mb-0">
+                                        <i class="fas fa-phone"></i>
+                                        @Model.Cliente.Telefone
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-times"></i> Cancelar
+                        </a>
+                        
+                        <form asp-action="Delete" method="post" class="d-inline">
+                            <input type="hidden" asp-for="Id" />
+                            <button type="submit" class="btn btn-danger" 
+                                    onclick="return confirm('Tem certeza que deseja excluir esta viagem? Esta ação não pode ser desfeita.')">
+                                <i class="fas fa-trash"></i> Confirmar Exclusão
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
